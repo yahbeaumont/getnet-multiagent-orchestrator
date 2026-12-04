@@ -16,8 +16,9 @@ ticket, a queue and an SLA. Everything runs behind one FastAPI endpoint and one 
 | **Evaluation** | 16-case dataset, 100% pass rate in both LLM and extractive modes |
 | **License** | MIT |
 
-> Prototype: the static walkthrough in [`web/`](web/) (published on GitHub Pages) replays real
-> traces of this service. The service itself is the API in this repository.
+> Prototype: the static walkthrough in [`web/`](web/) is published at
+> <https://yahbeaumont.github.io/getnet-multiagent-orchestrator/> and replays real traces of this
+> service. The service itself is the API in this repository.
 
 ---
 
