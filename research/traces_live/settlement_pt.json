@@ -1,0 +1,110 @@
+{
+  "result": {
+    "request_id": "a0b95e8eed4243d5",
+    "conversation_id": "a0b95e8eed4243d5",
+    "answer": "Das vendas de ontem (03/12/2026):\n\n- Total: R$ 2.470,50\n- Crédito: R$ 1.840,00\n- Débito: R$ 380,50\n- PIX: R$ 250,00\n\nStatus de recebimento:\n- Pendentes para liquidação: R$ 1.840,00\n  - Crédito R$ 1.240,00 (NSU 884201) — liquidação prevista em 07/12/2026 (pendente)\n  - Crédito R$ 600,00 (NSU 884204) — atraso; liquidação prevista em 09/12/2026. Motivo: Revisão de risco pré-chargeback — liberação esperada após análise manual.\n\nRecebido já na conta:\n- PIX R$ 250,00 — liquidado em 03/12/2026\n- Débito R$ 380,50 — liquidado em 04/12/2026\n\nQuer que eu abra um chamado para acelerar a análise do crédito atrasado (R$ 600,00)?",
+    "agent_path": [
+      "support"
+    ],
+    "confidence": 0.9,
+    "citations": [],
+    "tool_calls": [
+      {
+        "tool": "get_sales_and_settlements",
+        "status": "ok",
+        "latency_ms": 0,
+        "summary": "4 sale(s) in yesterday, total R$ 2.470,50; pending settlement R$ 1.840,00; 1 delayed transaction(s).",
+        "arguments": {
+          "period": "yesterday",
+          "method": "all"
+        },
+        "error": null
+      }
+    ],
+    "guardrails": {
+      "blocked": false,
+      "flags": []
+    },
+    "handoff": null,
+    "usage": {
+      "prompt_tokens": 2964,
+      "completion_tokens": 530,
+      "llm_calls": 3,
+      "mode": "llm"
+    },
+    "latency_ms": 10315,
+    "trace_url": "/v1/traces/a0b95e8eed4243d5",
+    "route": "support",
+    "mode": "llm",
+    "flags": []
+  },
+  "trace": {
+    "request_id": "a0b95e8eed4243d5",
+    "conversation_id": "a0b95e8eed4243d5",
+    "user_hash": "cec07e9a735fad3a",
+    "started_at": "2026-12-04T20:11:18.230478+00:00",
+    "duration_ms": 10315,
+    "steps": [
+      {
+        "name": "input_guardrails",
+        "status": "ok",
+        "duration_ms": 1,
+        "detail": {}
+      },
+      {
+        "name": "router",
+        "status": "ok",
+        "duration_ms": 2536,
+        "detail": {
+          "intent": "support",
+          "plan": [
+            "support"
+          ],
+          "confidence": 0.95,
+          "mode": "llm",
+          "rationale": "Consulta sobre valores/recebíveis depende dos dados da conta e do calendário de pagamentos do lojista."
+        }
+      },
+      {
+        "name": "support_agent",
+        "status": "ok",
+        "duration_ms": 7777,
+        "detail": {
+          "confidence": 0.9,
+          "abstained": false,
+          "tools": [
+            "get_sales_and_settlements"
+          ],
+          "notes": {
+            "mode": "llm",
+            "escalation_reason": null,
+            "unsupported_amounts": []
+          }
+        }
+      },
+      {
+        "name": "output_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "flags": [],
+          "needs_escalation": false
+        }
+      },
+      {
+        "name": "response",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "route": "support",
+          "agents": [
+            "support"
+          ],
+          "confidence": 0.9,
+          "outcome": "answered",
+          "latency_ms": 10315
+        }
+      }
+    ]
+  }
+}

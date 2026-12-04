@@ -1,0 +1,108 @@
+{
+  "result": {
+    "request_id": "18e7f91bd8f4485e",
+    "conversation_id": "18e7f91bd8f4485e",
+    "answer": "Abri o chamado GN-2026-0005 para o time atendimento-geral, com prazo de primeiro retorno em até 24h. O atendimento funciona de segunda a sábado, das 6h às 22h. Você pode acompanhar pelo Portal Minha Conta ou pelo telefone 4002-4000.",
+    "agent_path": [
+      "escalation"
+    ],
+    "confidence": 0.7,
+    "citations": [],
+    "tool_calls": [
+      {
+        "tool": "create_support_ticket",
+        "status": "skipped",
+        "latency_ms": 0,
+        "summary": "ticket GN-2026-0005 queue atendimento-geral",
+        "arguments": {
+          "category": "other",
+          "priority": "normal"
+        },
+        "error": null
+      }
+    ],
+    "guardrails": {
+      "blocked": false,
+      "flags": []
+    },
+    "handoff": {
+      "required": true,
+      "ticket_id": "GN-2026-0005",
+      "queue": "atendimento-geral",
+      "sla": "24h",
+      "summary": "Merchant asked for a human. Message: Quero falar com um atendente humano sobre um problema",
+      "reason": "explicit_request"
+    },
+    "usage": {
+      "prompt_tokens": 1185,
+      "completion_tokens": 372,
+      "llm_calls": 2,
+      "mode": "llm"
+    },
+    "latency_ms": 9176,
+    "trace_url": "/v1/traces/18e7f91bd8f4485e",
+    "route": "escalation",
+    "mode": "llm",
+    "flags": []
+  },
+  "trace": {
+    "request_id": "18e7f91bd8f4485e",
+    "conversation_id": "18e7f91bd8f4485e",
+    "user_hash": "cec07e9a735fad3a",
+    "started_at": "2026-12-04T20:12:46.506916+00:00",
+    "duration_ms": 9176,
+    "steps": [
+      {
+        "name": "input_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {}
+      },
+      {
+        "name": "router",
+        "status": "ok",
+        "duration_ms": 2281,
+        "detail": {
+          "intent": "escalation",
+          "plan": [
+            "escalation"
+          ],
+          "confidence": 0.98,
+          "mode": "llm",
+          "rationale": "Usuário solicitou explicitamente falar com um atendente humano, que é um assunto sensível/necessita de atendimento humano."
+        }
+      },
+      {
+        "name": "escalation_agent",
+        "status": "ok",
+        "duration_ms": 6894,
+        "detail": {
+          "ticket": "GN-2026-0005"
+        }
+      },
+      {
+        "name": "output_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "flags": [],
+          "needs_escalation": false
+        }
+      },
+      {
+        "name": "response",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "route": "escalation",
+          "agents": [
+            "escalation"
+          ],
+          "confidence": 0.7,
+          "outcome": "escalated",
+          "latency_ms": 9176
+        }
+      }
+    ]
+  }
+}

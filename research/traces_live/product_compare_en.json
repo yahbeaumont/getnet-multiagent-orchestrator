@@ -1,0 +1,125 @@
+{
+  "result": {
+    "request_id": "7da1e3ba7b6a4151",
+    "conversation_id": "7da1e3ba7b6a4151",
+    "answer": "Summary of differences (based on retrieved Getnet pages):\n\n- Price (monthly): Get Clássica — R$79,90/mês; Get Smart — R$129,90/mês [maquinha-de-cartao-com-recebimento-em-2-0003]. \n- Eligibility / positioning: Get Smart is presented as a product for PJ (CNPJ) with faturamento above R$10.000/mês in the PJ section [maquinha-de-cartao-com-recebimento-em-2-0003]. \n- Free-machine thresholds differ: examples shown — Get Clássica becomes free at certain higher faturamento levels (e.g., above R$20.000/mês or R$10.000/mês depending on the offer) and Get Smart appears as an option to become free at higher tiers (examples: above R$40.000 or R$80.000/mês allow Get Clássica or Get Smart) [maquinha-de-cartao-com-recebimento-em-2-0003",
+    "agent_path": [
+      "knowledge"
+    ],
+    "confidence": 0.624,
+    "citations": [
+      {
+        "chunk_id": "maquinha-de-cartao-com-recebimento-em-2-0003",
+        "title": "Maquinha de cartão com recebimento em 2 dias úteis e taxas única",
+        "url": "https://site.getnet.com.br/ofertas",
+        "section": "**Black Friday Estendida:** > Sua escolha inteligente para vender mais em 2025:",
+        "source": "knowledge_base"
+      },
+      {
+        "chunk_id": "maquininha-de-cartao-melhores-taxas-e-op-0002",
+        "title": "Maquininha de cartão: Melhores taxas e opções grátis",
+        "url": "https://site.getnet.com.br/taxas-personalizadas",
+        "section": "**Black Friday Estendida:** > Venda mais com a segurança de quem entende do seu negócio:",
+        "source": "knowledge_base"
+      },
+      {
+        "chunk_id": "maquininha-conta-digital-getnet-0002",
+        "title": "Maquininha + Conta Digital - Getnet",
+        "url": "https://site.getnet.com.br/conta-digital",
+        "section": "Com a conta digital, > Escolha o melhor produto e **abra a sua conta** > Get Clássica",
+        "source": "knowledge_base"
+      },
+      {
+        "chunk_id": "pix-getnet-0003",
+        "title": "Pix - Getnet",
+        "url": "https://site.getnet.com.br/pix",
+        "section": "Venda mais com Pix > Get Clássica",
+        "source": "knowledge_base"
+      }
+    ],
+    "tool_calls": [],
+    "guardrails": {
+      "blocked": false,
+      "flags": []
+    },
+    "handoff": null,
+    "usage": {
+      "prompt_tokens": 2560,
+      "completion_tokens": 1339,
+      "llm_calls": 3,
+      "mode": "llm"
+    },
+    "latency_ms": 24916,
+    "trace_url": "/v1/traces/7da1e3ba7b6a4151",
+    "route": "knowledge",
+    "mode": "llm",
+    "flags": []
+  },
+  "trace": {
+    "request_id": "7da1e3ba7b6a4151",
+    "conversation_id": "7da1e3ba7b6a4151",
+    "user_hash": "cec07e9a735fad3a",
+    "started_at": "2026-12-04T20:11:37.516002+00:00",
+    "duration_ms": 24916,
+    "steps": [
+      {
+        "name": "input_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {}
+      },
+      {
+        "name": "router",
+        "status": "ok",
+        "duration_ms": 2498,
+        "detail": {
+          "intent": "knowledge",
+          "plan": [
+            "knowledge"
+          ],
+          "confidence": 0.93,
+          "mode": "llm",
+          "rationale": "Product comparison can be answered from Getnet documentation without account data."
+        }
+      },
+      {
+        "name": "knowledge_agent",
+        "status": "ok",
+        "duration_ms": 22418,
+        "detail": {
+          "confidence": 0.624,
+          "abstained": false,
+          "citations": 4,
+          "notes": {
+            "retrieval_mode": "expanded",
+            "reranked": true,
+            "elapsed_ms": 22417
+          }
+        }
+      },
+      {
+        "name": "output_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "flags": [],
+          "needs_escalation": false
+        }
+      },
+      {
+        "name": "response",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "route": "knowledge",
+          "agents": [
+            "knowledge"
+          ],
+          "confidence": 0.624,
+          "outcome": "answered",
+          "latency_ms": 24916
+        }
+      }
+    ]
+  }
+}

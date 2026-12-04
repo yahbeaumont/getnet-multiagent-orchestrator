@@ -1,0 +1,137 @@
+{
+  "result": {
+    "request_id": "c68addb12dba47f7",
+    "conversation_id": "c68addb12dba47f7",
+    "answer": "Abri o chamado GN-2026-0004 para o time cadastro-conta, com prazo de primeiro retorno em até 4h. O atendimento funciona de segunda a sábado, das 6h às 22h. Você pode acompanhar pelo Portal Minha Conta ou pelo telefone 4002-4000.",
+    "agent_path": [
+      "support",
+      "escalation"
+    ],
+    "confidence": 0.4,
+    "citations": [],
+    "tool_calls": [
+      {
+        "tool": "get_sales_and_settlements",
+        "status": "error",
+        "latency_ms": 0,
+        "summary": "customer_not_found",
+        "arguments": {
+          "period": "yesterday",
+          "method": "all"
+        },
+        "error": "customer_not_found"
+      },
+      {
+        "tool": "create_support_ticket",
+        "status": "skipped",
+        "latency_ms": 0,
+        "summary": "ticket GN-2026-0004 queue cadastro-conta",
+        "arguments": {
+          "category": "account",
+          "priority": "normal"
+        },
+        "error": null
+      }
+    ],
+    "guardrails": {
+      "blocked": false,
+      "flags": []
+    },
+    "handoff": {
+      "required": true,
+      "ticket_id": "GN-2026-0004",
+      "queue": "cadastro-conta",
+      "sla": "4h",
+      "summary": "Reason: customer_not_found. Question: Quanto recebi das minhas vendas ontem?. Agents: support. Tools: get_sales_and_settlements.",
+      "reason": "customer_not_found"
+    },
+    "usage": {
+      "prompt_tokens": 2731,
+      "completion_tokens": 571,
+      "llm_calls": 4,
+      "mode": "llm"
+    },
+    "latency_ms": 17224,
+    "trace_url": "/v1/traces/c68addb12dba47f7",
+    "route": "support",
+    "mode": "llm",
+    "flags": []
+  },
+  "trace": {
+    "request_id": "c68addb12dba47f7",
+    "conversation_id": "c68addb12dba47f7",
+    "user_hash": "17ecb34337e7f119",
+    "started_at": "2026-12-04T20:12:55.685168+00:00",
+    "duration_ms": 17224,
+    "steps": [
+      {
+        "name": "input_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {}
+      },
+      {
+        "name": "router",
+        "status": "ok",
+        "duration_ms": 2249,
+        "detail": {
+          "intent": "support",
+          "plan": [
+            "support"
+          ],
+          "confidence": 0.95,
+          "mode": "llm",
+          "rationale": "Consulta sobre valores recebidos depende dos dados da conta e calendário de liquidação do lojista."
+        }
+      },
+      {
+        "name": "support_agent",
+        "status": "ok",
+        "duration_ms": 5609,
+        "detail": {
+          "confidence": 0.1,
+          "abstained": true,
+          "tools": [
+            "get_sales_and_settlements"
+          ],
+          "notes": {
+            "reason": "customer_not_found"
+          }
+        }
+      },
+      {
+        "name": "escalation_agent",
+        "status": "ok",
+        "duration_ms": 9365,
+        "detail": {
+          "ticket": "GN-2026-0004",
+          "reason": "customer_not_found"
+        }
+      },
+      {
+        "name": "output_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "flags": [],
+          "needs_escalation": false
+        }
+      },
+      {
+        "name": "response",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "route": "support",
+          "agents": [
+            "support",
+            "escalation"
+          ],
+          "confidence": 0.4,
+          "outcome": "escalated",
+          "latency_ms": 17224
+        }
+      }
+    ]
+  }
+}

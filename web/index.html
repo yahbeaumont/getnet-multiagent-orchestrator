@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Getnet Multi-Agent Support Orchestrator</title>
+  <meta name="description" content="Router, Knowledge, Customer Support and Escalation agents behind one auditable FastAPI endpoint." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff2d3f'/><text x='50' y='68' font-size='58' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>G</text></svg>" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <span class="brand-mark">G</span>
+      <span>Getnet <span class="brand-divider">/</span> AI Hardcore</span>
+    </a>
+    <nav>
+      <a href="#demo">Demo</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#rag">RAG</a>
+      <a href="#guardrails">Guardrails</a>
+      <a href="#observability">Observability</a>
+      <a class="nav-cta" href="https://github.com/yahbeaumont/getnet-multiagent-orchestrator">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Spec-Driven Development · Multi-agent orchestration</p>
+      <h1>One endpoint. Four agents.<br /><span class="accent">Every decision traceable.</span></h1>
+      <p class="lede">
+        A Router plans the work, a Knowledge Agent grounds product answers in 69 official Getnet
+        pages, a Customer Support Agent resolves account and terminal issues through four tools, and
+        an Escalation Agent hands sensitive cases to a human with a ticket, a queue and an SLA.
+      </p>
+      <div class="stats">
+        <div class="stat"><strong>4</strong><span>agents</span></div>
+        <div class="stat"><strong>480</strong><span>indexed chunks</span></div>
+        <div class="stat"><strong>74</strong><span>tests</span></div>
+        <div class="stat"><strong>100%</strong><span>eval pass rate</span></div>
+        <div class="stat"><strong>0</strong><span>LLM calls required</span></div>
+      </div>
+      <div class="hero-actions">
+        <a class="button primary" href="#demo">Try the recorded traces</a>
+        <a class="button ghost" href="https://github.com/yahbeaumont/getnet-multiagent-orchestrator#readme">Read the README</a>
+      </div>
+    </section>
+
+    <section id="demo" class="section">
+      <div class="section-head">
+        <h2>Interactive walkthrough</h2>
+        <p>
+          Pick a scenario to replay a real execution: plan, retrieval, tool calls, guardrails and the
+          final answer. Switch to <em>Live API</em> to query a running instance.
+        </p>
+      </div>
+
+      <div class="demo">
+        <aside class="scenario-panel">
+          <div class="mode-switch" role="tablist" aria-label="Demo mode">
+            <button class="mode active" data-mode="recorded" role="tab" aria-selected="true">Recorded traces</button>
+            <button class="mode" data-mode="live" role="tab" aria-selected="false">Live API</button>
+          </div>
+
+          <div id="scenario-list" class="scenario-list" aria-label="Scenarios"></div>
+
+          <form id="live-form" class="live-form hidden">
+            <label>API base URL
+              <input id="live-base" type="url" value="http://localhost:8000" spellcheck="false" />
+            </label>
+            <label>user_id
+              <select id="live-user">
+                <option value="cliente1988">cliente1988</option>
+                <option value="cliente2001">cliente2001</option>
+                <option value="cliente9999">cliente9999 (unknown)</option>
+              </select>
+            </label>
+            <label>Message
+              <textarea id="live-message" rows="3">Quanto vou receber das vendas de ontem?</textarea>
+            </label>
+            <button class="button primary" type="submit">Send request</button>
+            <p class="hint">Requires the service running with CORS enabled (default).</p>
+          </form>
+        </aside>
+
+        <article class="result-panel" id="result-panel" aria-live="polite">
+          <div class="empty-state">Loading recorded traces…</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="section-head">
+        <h2>Architecture</h2>
+        <p>
+          Agents never call each other directly. The orchestrator passes a typed
+          <code>AgentContext</code> in and receives an <code>AgentResult</code> out, so order,
+          retries, composition and tracing live in one place.
+        </p>
+      </div>
+
+      <div class="flow" aria-label="Request flow">
+        <div class="flow-row">
+          <div class="node entry"><span>POST /v1/chat</span><small>message · user_id</small></div>
+          <div class="arrow">→</div>
+          <div class="node guard"><span>Input guardrails</span><small>scope · injection · PII</small></div>
+          <div class="arrow">→</div>
+          <div class="node router"><span>Router Agent</span><small>JSON plan + rules fallback</small></div>
+        </div>
+        <div class="flow-row agents">
+          <div class="node knowledge"><span>Knowledge Agent</span><small>RAG + web search</small></div>
+          <div class="node support"><span>Customer Support</span><small>4 tools · SQLite</small></div>
+          <div class="node escalation"><span>Escalation Agent</span><small>ticket · queue · SLA</small></div>
+        </div>
+        <div class="flow-row">
+          <div class="node composer"><span>Answer composer</span><small>merge · confidence gate</small></div>
+          <div class="arrow">→</div>
+          <div class="node guard"><span>Output guardrails</span><small>PII · citations</small></div>
+          <div class="arrow">→</div>
+          <div class="node output"><span>JSON + trace</span><small>answer · agent_path · handoff</small></div>
+        </div>
+      </div>
+
+      <div class="cards three">
+        <article class="card">
+          <h3>Communication contract</h3>
+          <p><code>AgentContext</code> carries request and conversation IDs, the authenticated user, message, language, plan and a scratch pad for evidence.</p>
+          <p><code>AgentResult</code> returns answer, confidence, citations, tool-call records, abstention flag and optional handoff.</p>
+        </article>
+        <article class="card">
+          <h3>Deterministic fallback</h3>
+          <p>Every LLM call has a non-LLM path: rules router, extractive answer, template reply. With <code>LLM_PROVIDER=none</code> the service is fully functional and testable offline.</p>
+        </article>
+        <article class="card">
+          <h3>Trust boundary</h3>
+          <p><code>user_id</code> is never a model argument. Tools receive it from the request, every query is parameterised and scoped, and cross-user attempts are blocked.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="rag" class="section">
+      <div class="section-head">
+        <h2>RAG pipeline</h2>
+        <p>Ingestion → storage → retrieval → generation, with abstention instead of guessing.</p>
+      </div>
+      <ol class="pipeline">
+        <li><span class="step">01</span><h3>Ingest</h3><p>69 Getnet URLs, reader fallback for Akamai, two terminal manuals, 404 filtering.</p></li>
+        <li><span class="step">02</span><h3>Clean</h3><p>Navigation, footer, consent banners and cross-page boilerplate removed.</p></li>
+        <li><span class="step">03</span><h3>Chunk</h3><p>900 characters with 150 overlap, heading breadcrumbs preserved.</p></li>
+        <li><span class="step">04</span><h3>Index</h3><p>BM25 (title ×2) plus a 512-d hashing embedder, persisted as JSONL + NumPy.</p></li>
+        <li><span class="step">05</span><h3>Retrieve</h3><p>RRF fusion, bilingual fallback, LLM rerank, term-coverage guards.</p></li>
+        <li><span class="step">06</span><h3>Generate</h3><p>Grounded answer with validated chunk citations, or abstain → escalation.</p></li>
+      </ol>
+    </section>
+
+    <section id="guardrails" class="section">
+      <div class="section-head">
+        <h2>Guardrails</h2>
+        <p>Cheap deterministic checks before the model, redaction and gates after it.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Flag</th><th>Detects</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><code>prompt_injection</code></td><td>“ignore previous instructions”, prompt extraction, PT/EN variants</td><td>Safe refusal</td></tr>
+            <tr><td><code>unsafe_request</code></td><td>Hacking, card data, money laundering, violence</td><td>Safe refusal</td></tr>
+            <tr><td><code>cross_user_access</code></td><td>Mentions of another merchant ID</td><td>Own-account scope</td></tr>
+            <tr><td><code>out_of_scope</code></td><td>No Getnet, payments or live-data intent</td><td>Friendly redirect</td></tr>
+            <tr><td><code>pii_detected</code></td><td>CPF, CNPJ, card, e-mail, phone</td><td>Redacted before logs</td></tr>
+            <tr><td><code>sensitive_topic</code></td><td>Chargeback, fraud, lawyer, Procon</td><td>Escalated, 4h SLA</td></tr>
+            <tr><td><code>low_confidence</code></td><td>Confidence below threshold</td><td>Escalation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="observability" class="section">
+      <div class="section-head">
+        <h2>Evaluation &amp; observability</h2>
+        <p>One request produces one trace, one JSON log line and Prometheus counters.</p>
+      </div>
+      <div class="cards two">
+        <article class="card">
+          <h3>Traces</h3>
+          <p>Every step is timed and carries its decision: plan and rationale, retrieval mode and relevance, matched terms, tool calls, ticket ID.</p>
+          <pre><code>GET /v1/traces/{request_id}</code></pre>
+        </article>
+        <article class="card">
+          <h3>Evaluation</h3>
+          <p>16 cases (10 from the brief + 6 adversarial) scored on routing, handoff, keywords and forbidden phrases, with p50/p95 latency and tokens.</p>
+          <pre><code>python -m eval.run_eval</code></pre>
+        </article>
+      </div>
+      <div class="metrics">
+        <span>agent_requests_total</span>
+        <span>chat_latency_seconds</span>
+        <span>agent_steps_total</span>
+        <span>tool_calls_total</span>
+        <span>guardrail_flags_total</span>
+        <span>llm_tokens_total</span>
+        <span>escalations_total</span>
+      </div>
+    </section>
+
+    <section class="section run">
+      <div class="section-head">
+        <h2>Run it</h2>
+        <p>One Docker command. No API key required for the deterministic mode.</p>
+      </div>
+      <pre class="code-block"><code>docker compose up --build
+
+curl -s -X POST http://localhost:8000/v1/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"message":"Quanto vou receber das vendas de ontem?","user_id":"cliente1988"}'</code></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for the Getnet AI Hardcore Engineer challenge · Spec-Driven Development · MIT</p>
+    <p><a href="https://github.com/yahbeaumont/getnet-multiagent-orchestrator">github.com/yahbeaumont/getnet-multiagent-orchestrator</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

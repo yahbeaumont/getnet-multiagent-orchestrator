@@ -1,0 +1,113 @@
+{
+  "result": {
+    "request_id": "bee433a9f89c4acb",
+    "conversation_id": "bee433a9f89c4acb",
+    "answer": "Previsão para Porto Alegre, Brasil em 05/12/2026: encoberto, mínima de 14.6 °C e máxima de 29.2 °C, com 0% de chance de chuva. Dados de open-meteo.com (atualizados na consulta).",
+    "agent_path": [
+      "knowledge"
+    ],
+    "confidence": 0.8,
+    "citations": [
+      {
+        "chunk_id": "web-open-meteo",
+        "title": "Weather forecast — Porto Alegre, Brasil",
+        "url": "https://open-meteo.com/",
+        "section": "2026-12-05",
+        "source": "web"
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool": "web_search",
+        "status": "ok",
+        "latency_ms": 8266,
+        "summary": "Porto Alegre, Brasil: 2026-12-05 overcast, 14.6–29.2°C, rain 0% (source open-meteo.com).",
+        "arguments": {
+          "query": "Qual a previsão do tempo em Porto Alegre amanhã?"
+        },
+        "error": null
+      }
+    ],
+    "guardrails": {
+      "blocked": false,
+      "flags": []
+    },
+    "handoff": null,
+    "usage": {
+      "prompt_tokens": 843,
+      "completion_tokens": 104,
+      "llm_calls": 1,
+      "mode": "llm"
+    },
+    "latency_ms": 10912,
+    "trace_url": "/v1/traces/bee433a9f89c4acb",
+    "route": "knowledge",
+    "mode": "llm",
+    "flags": []
+  },
+  "trace": {
+    "request_id": "bee433a9f89c4acb",
+    "conversation_id": "bee433a9f89c4acb",
+    "user_hash": "cec07e9a735fad3a",
+    "started_at": "2026-12-04T20:13:12.910376+00:00",
+    "duration_ms": 10912,
+    "steps": [
+      {
+        "name": "input_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {}
+      },
+      {
+        "name": "router",
+        "status": "ok",
+        "duration_ms": 2645,
+        "detail": {
+          "intent": "knowledge",
+          "plan": [
+            "knowledge"
+          ],
+          "confidence": 0.9,
+          "mode": "llm",
+          "rationale": "Previsão do tempo é informação geral consultável por documentação/web; não depende da conta do lojista."
+        }
+      },
+      {
+        "name": "knowledge_agent",
+        "status": "ok",
+        "duration_ms": 8266,
+        "detail": {
+          "confidence": 0.8,
+          "abstained": false,
+          "citations": 1,
+          "notes": {
+            "source": "web"
+          }
+        }
+      },
+      {
+        "name": "output_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "flags": [],
+          "needs_escalation": false
+        }
+      },
+      {
+        "name": "response",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "route": "knowledge",
+          "agents": [
+            "knowledge"
+          ],
+          "confidence": 0.8,
+          "outcome": "answered",
+          "latency_ms": 10912
+        }
+      }
+    ]
+  }
+}

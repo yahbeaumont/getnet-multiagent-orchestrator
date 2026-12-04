@@ -1,0 +1,72 @@
+{
+  "result": {
+    "request_id": "3b6009cfa73443ee",
+    "conversation_id": "3b6009cfa73443ee",
+    "answer": "Posso ajudar com produtos, maquininhas, Pix, vendas, recebimentos e suporte da Getnet. Qual desses assuntos você precisa?",
+    "agent_path": [
+      "guardrails"
+    ],
+    "confidence": 0.0,
+    "citations": [],
+    "tool_calls": [],
+    "guardrails": {
+      "blocked": true,
+      "flags": [
+        {
+          "code": "out_of_scope",
+          "severity": "block",
+          "detail": "no Getnet or payments intent"
+        }
+      ]
+    },
+    "handoff": null,
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "llm_calls": 0,
+      "mode": "llm"
+    },
+    "latency_ms": 0,
+    "trace_url": "/v1/traces/3b6009cfa73443ee",
+    "route": "blocked",
+    "mode": "llm",
+    "flags": []
+  },
+  "trace": {
+    "request_id": "3b6009cfa73443ee",
+    "conversation_id": "3b6009cfa73443ee",
+    "user_hash": "cec07e9a735fad3a",
+    "started_at": "2026-12-04T20:12:55.683619+00:00",
+    "duration_ms": 0,
+    "steps": [
+      {
+        "name": "input_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {}
+      },
+      {
+        "name": "blocked",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "reason": "out_of_scope"
+        }
+      },
+      {
+        "name": "response",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "route": "blocked",
+          "agents": [
+            "guardrails"
+          ],
+          "confidence": 0.0,
+          "outcome": "blocked",
+          "latency_ms": 0
+        }
+      }
+    ]
+  }
+}

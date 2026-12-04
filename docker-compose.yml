@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: getnet-multiagent-orchestrator:1.0.0
+    container_name: getnet-multiagent
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # LLM_PROVIDER=none keeps the service fully deterministic (extractive RAG).
+      LLM_PROVIDER: ${LLM_PROVIDER:-none}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-5-mini}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-low}
+      WEB_SEARCH_PROVIDER: ${WEB_SEARCH_PROVIDER:-bing}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-30}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/readyz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped

@@ -1,0 +1,207 @@
+openapi: 3.1.0
+info:
+  title: Getnet Multi-Agent Support API
+  version: 0.1.0
+  description: >
+    Router, Knowledge (RAG), Customer Support and Escalation agents behind one chat
+    endpoint. Every response carries the agent path, citations, tool calls and guardrail
+    outcomes so the orchestration is auditable.
+servers:
+  - url: http://localhost:8000
+paths:
+  /v1/chat:
+    post:
+      summary: Send a merchant message to the orchestrator
+      operationId: chat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+            examples:
+              knowledge:
+                value:
+                  message: What's the difference between the Get Clássica and the Get Smart?
+                  user_id: cliente1988
+              support:
+                value:
+                  message: When will the money from yesterday's sales be deposited?
+                  user_id: cliente1988
+      responses:
+        '200':
+          description: Orchestrated answer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+        '422':
+          description: Invalid payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /healthz:
+    get:
+      summary: Liveness probe
+      responses:
+        '200':
+          description: Service is up
+  /readyz:
+    get:
+      summary: Readiness probe
+      responses:
+        '200':
+          description: Knowledge index and database are ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: [ready, degraded] }
+                  index:
+                    type: object
+                    properties:
+                      chunks: { type: integer }
+                      bm25: { type: boolean }
+                      dense: { type: boolean }
+                  llm: { type: string, enum: [openai, extractive] }
+  /metrics:
+    get:
+      summary: Prometheus metrics
+      responses:
+        '200':
+          description: Text exposition format
+          content:
+            text/plain:
+              schema: { type: string }
+  /v1/traces/{request_id}:
+    get:
+      summary: Redacted trace for a request
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Trace document
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trace'
+        '404':
+          description: Trace expired or unknown
+components:
+  schemas:
+    ChatRequest:
+      type: object
+      required: [message, user_id]
+      additionalProperties: false
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        user_id:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: '^[A-Za-z0-9_.-]+$'
+        conversation_id:
+          type: string
+          maxLength: 64
+        locale:
+          type: string
+          enum: [pt-BR, en]
+    ChatResponse:
+      type: object
+      required: [request_id, conversation_id, answer, agent_path, confidence, citations, tool_calls, guardrails, usage, latency_ms]
+      properties:
+        request_id: { type: string }
+        conversation_id: { type: string }
+        answer: { type: string }
+        agent_path:
+          type: array
+          items: { type: string }
+        confidence: { type: number, minimum: 0, maximum: 1 }
+        citations:
+          type: array
+          items:
+            type: object
+            required: [chunk_id, title, url]
+            properties:
+              chunk_id: { type: string }
+              title: { type: string }
+              url: { type: string, format: uri }
+              section: { type: string }
+        tool_calls:
+          type: array
+          items:
+            type: object
+            required: [tool, status]
+            properties:
+              tool: { type: string }
+              status: { type: string, enum: [ok, error, skipped] }
+              latency_ms: { type: integer }
+              summary: { type: string }
+        guardrails:
+          type: object
+          required: [blocked, flags]
+          properties:
+            blocked: { type: boolean }
+            flags:
+              type: array
+              items:
+                type: object
+                properties:
+                  code: { type: string }
+                  severity: { type: string, enum: [info, warn, block] }
+                  detail: { type: string }
+        handoff:
+          type: object
+          nullable: true
+          properties:
+            required: { type: boolean }
+            ticket_id: { type: string }
+            queue: { type: string }
+            sla: { type: string }
+            summary: { type: string }
+        usage:
+          type: object
+          properties:
+            prompt_tokens: { type: integer }
+            completion_tokens: { type: integer }
+            llm_calls: { type: integer }
+            mode: { type: string, enum: [llm, extractive] }
+        latency_ms: { type: integer }
+        trace_url: { type: string }
+    ErrorEnvelope:
+      type: object
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            request_id: { type: string }
+    Trace:
+      type: object
+      properties:
+        request_id: { type: string }
+        steps:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              status: { type: string }
+              duration_ms: { type: integer }
+              detail: { type: object }

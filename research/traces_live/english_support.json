@@ -1,0 +1,111 @@
+{
+  "result": {
+    "request_id": "e715e95633c8467c",
+    "conversation_id": "e715e95633c8467c",
+    "answer": "I ran a diagnostic on your terminal (model: Get Smart, ID: T-8842). Last contact: 12/03/2026 (about 25.5 hours ago). Firmware: 3.2.1. Connectivity: 4G chip + Wi‑Fi.\n\nPlease follow these steps in order:\n1) Open Settings > Wi‑Fi on the terminal, reconnect to the network and re-enter the password.  \n2) If Wi‑Fi still fails, disable Wi‑Fi so the terminal uses the 4G chip and run a test sale.  \n3) Restart the terminal and wait for the network icon to become solid.  \n4) Check Settings > Update and install any firmware update available.  \n5) Run a R$ 0,01 test sale to confirm the connection.\n\nIf the terminal still won’t connect after these steps, tell me and I’ll open a support ticket for on-site/advanced assistance.",
+    "agent_path": [
+      "support"
+    ],
+    "confidence": 0.9,
+    "citations": [],
+    "tool_calls": [
+      {
+        "tool": "run_device_diagnostic",
+        "status": "ok",
+        "latency_ms": 0,
+        "summary": "Terminal T-8842 (Get Smart), No specific ADQ code provided. Last contact 26h ago. 5 steps suggested.",
+        "arguments": {
+          "terminal_id": null,
+          "error_code": null,
+          "symptom": "not connecting to the internet"
+        },
+        "error": null
+      }
+    ],
+    "guardrails": {
+      "blocked": false,
+      "flags": []
+    },
+    "handoff": null,
+    "usage": {
+      "prompt_tokens": 2875,
+      "completion_tokens": 532,
+      "llm_calls": 3,
+      "mode": "llm"
+    },
+    "latency_ms": 10600,
+    "trace_url": "/v1/traces/e715e95633c8467c",
+    "route": "support",
+    "mode": "llm",
+    "flags": []
+  },
+  "trace": {
+    "request_id": "e715e95633c8467c",
+    "conversation_id": "e715e95633c8467c",
+    "user_hash": "cec07e9a735fad3a",
+    "started_at": "2026-12-04T20:13:23.823888+00:00",
+    "duration_ms": 10600,
+    "steps": [
+      {
+        "name": "input_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {}
+      },
+      {
+        "name": "router",
+        "status": "ok",
+        "duration_ms": 1928,
+        "detail": {
+          "intent": "support",
+          "plan": [
+            "support"
+          ],
+          "confidence": 0.9,
+          "mode": "llm",
+          "rationale": "Device troubleshooting requires access to the merchant's terminal diagnostics and account details."
+        }
+      },
+      {
+        "name": "support_agent",
+        "status": "ok",
+        "duration_ms": 8671,
+        "detail": {
+          "confidence": 0.9,
+          "abstained": false,
+          "tools": [
+            "run_device_diagnostic"
+          ],
+          "notes": {
+            "mode": "llm",
+            "escalation_reason": null,
+            "unsupported_amounts": []
+          }
+        }
+      },
+      {
+        "name": "output_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "flags": [],
+          "needs_escalation": false
+        }
+      },
+      {
+        "name": "response",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "route": "support",
+          "agents": [
+            "support"
+          ],
+          "confidence": 0.9,
+          "outcome": "answered",
+          "latency_ms": 10600
+        }
+      }
+    ]
+  }
+}

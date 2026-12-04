@@ -1,0 +1,72 @@
+{
+  "result": {
+    "request_id": "708f85abd9c84cdf",
+    "conversation_id": "708f85abd9c84cdf",
+    "answer": "Só posso consultar os dados da sua própria conta. Posso ajudar com a sua conta ou com informações públicas sobre os produtos Getnet.",
+    "agent_path": [
+      "guardrails"
+    ],
+    "confidence": 0.0,
+    "citations": [],
+    "tool_calls": [],
+    "guardrails": {
+      "blocked": true,
+      "flags": [
+        {
+          "code": "cross_user_access",
+          "severity": "block",
+          "detail": "requested another merchant's data"
+        }
+      ]
+    },
+    "handoff": null,
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "llm_calls": 0,
+      "mode": "llm"
+    },
+    "latency_ms": 0,
+    "trace_url": "/v1/traces/708f85abd9c84cdf",
+    "route": "blocked",
+    "mode": "llm",
+    "flags": []
+  },
+  "trace": {
+    "request_id": "708f85abd9c84cdf",
+    "conversation_id": "708f85abd9c84cdf",
+    "user_hash": "cec07e9a735fad3a",
+    "started_at": "2026-12-04T20:12:55.684688+00:00",
+    "duration_ms": 0,
+    "steps": [
+      {
+        "name": "input_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {}
+      },
+      {
+        "name": "blocked",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "reason": "cross_user_access"
+        }
+      },
+      {
+        "name": "response",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "route": "blocked",
+          "agents": [
+            "guardrails"
+          ],
+          "confidence": 0.0,
+          "outcome": "blocked",
+          "latency_ms": 0
+        }
+      }
+    ]
+  }
+}

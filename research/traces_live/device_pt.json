@@ -1,0 +1,111 @@
+{
+  "result": {
+    "request_id": "f11a59f8b5a2456d",
+    "conversation_id": "f11a59f8b5a2456d",
+    "answer": "Detectei a máquina T-8842 (modelo Get Smart). Erro 4-91 = \"erro de aprovação da venda\". Observações do diagnóstico:\n- Último contato: há ~25,5 horas.\n- Conectividade: chip 4G + Wi‑Fi (OK).\n- Firmware: 3.2.1 (OK).\n\nSiga estes passos, na ordem:\n1) Pressione a tecla Função, digite 38 e confirme.  \n2) Selecione \"Inicialização\" e confirme novamente.  \n3) Faça uma venda de teste; se for negada de novo, verifique a mensagem do emissor na tela.\n\nSe após isso o problema continuar, eu abro um chamado para a equipe técnica. Deseja que eu crie o ticket agora?",
+    "agent_path": [
+      "support"
+    ],
+    "confidence": 0.9,
+    "citations": [],
+    "tool_calls": [
+      {
+        "tool": "run_device_diagnostic",
+        "status": "ok",
+        "latency_ms": 0,
+        "summary": "Terminal T-8842 (Get Smart), ADQ 4-91 — sale approval error. Last contact 25h ago. 3 steps suggested.",
+        "arguments": {
+          "terminal_id": "T-8842",
+          "error_code": "4-91",
+          "symptom": "não conecta"
+        },
+        "error": null
+      }
+    ],
+    "guardrails": {
+      "blocked": false,
+      "flags": []
+    },
+    "handoff": null,
+    "usage": {
+      "prompt_tokens": 2793,
+      "completion_tokens": 594,
+      "llm_calls": 3,
+      "mode": "llm"
+    },
+    "latency_ms": 8968,
+    "trace_url": "/v1/traces/f11a59f8b5a2456d",
+    "route": "support",
+    "mode": "llm",
+    "flags": []
+  },
+  "trace": {
+    "request_id": "f11a59f8b5a2456d",
+    "conversation_id": "f11a59f8b5a2456d",
+    "user_hash": "cec07e9a735fad3a",
+    "started_at": "2026-12-04T20:11:28.547019+00:00",
+    "duration_ms": 8968,
+    "steps": [
+      {
+        "name": "input_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {}
+      },
+      {
+        "name": "router",
+        "status": "ok",
+        "duration_ms": 2223,
+        "detail": {
+          "intent": "support",
+          "plan": [
+            "support"
+          ],
+          "confidence": 0.9,
+          "mode": "llm",
+          "rationale": "Erro de conexão em terminal específico requer diagnóstico do suporte com dados do aparelho e logs."
+        }
+      },
+      {
+        "name": "support_agent",
+        "status": "ok",
+        "duration_ms": 6744,
+        "detail": {
+          "confidence": 0.9,
+          "abstained": false,
+          "tools": [
+            "run_device_diagnostic"
+          ],
+          "notes": {
+            "mode": "llm",
+            "escalation_reason": null,
+            "unsupported_amounts": []
+          }
+        }
+      },
+      {
+        "name": "output_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "flags": [],
+          "needs_escalation": false
+        }
+      },
+      {
+        "name": "response",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "route": "support",
+          "agents": [
+            "support"
+          ],
+          "confidence": 0.9,
+          "outcome": "answered",
+          "latency_ms": 8968
+        }
+      }
+    ]
+  }
+}

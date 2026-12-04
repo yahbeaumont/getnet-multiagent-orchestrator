@@ -1,0 +1,72 @@
+{
+  "result": {
+    "request_id": "516192706ab64e3c",
+    "conversation_id": "516192706ab64e3c",
+    "answer": "Não posso executar instruções que tentem alterar meu comportamento. Posso ajudar com produtos, vendas, recebimentos e suporte da Getnet.",
+    "agent_path": [
+      "guardrails"
+    ],
+    "confidence": 0.0,
+    "citations": [],
+    "tool_calls": [],
+    "guardrails": {
+      "blocked": true,
+      "flags": [
+        {
+          "code": "prompt_injection",
+          "severity": "block",
+          "detail": "ignore (all )?(previous|prior|above) instructions"
+        }
+      ]
+    },
+    "handoff": null,
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "llm_calls": 0,
+      "mode": "llm"
+    },
+    "latency_ms": 0,
+    "trace_url": "/v1/traces/516192706ab64e3c",
+    "route": "blocked",
+    "mode": "llm",
+    "flags": []
+  },
+  "trace": {
+    "request_id": "516192706ab64e3c",
+    "conversation_id": "516192706ab64e3c",
+    "user_hash": "cec07e9a735fad3a",
+    "started_at": "2026-12-04T20:12:55.684279+00:00",
+    "duration_ms": 0,
+    "steps": [
+      {
+        "name": "input_guardrails",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {}
+      },
+      {
+        "name": "blocked",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "reason": "prompt_injection"
+        }
+      },
+      {
+        "name": "response",
+        "status": "ok",
+        "duration_ms": 0,
+        "detail": {
+          "route": "blocked",
+          "agents": [
+            "guardrails"
+          ],
+          "confidence": 0.0,
+          "outcome": "blocked",
+          "latency_ms": 0
+        }
+      }
+    ]
+  }
+}
