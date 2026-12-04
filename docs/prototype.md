@@ -49,3 +49,10 @@ The page is responsive: below 980 px the scenario list stacks above the result p
 scenario scrolls the result into view. Layout was checked at 1440 px, 1024 px, 768 px and 430 px.
 
 ![Mobile layout](screenshots/prototype-mobile.png)
+
+## Publishing
+
+The workflow `.github/workflows/pages.yml` deploys `web/` on every push that touches it. The first
+deployment needs Pages enabled once in the repository: **Settings → Pages → Build and deployment →
+Source: GitHub Actions**. After that, the site is available at
+`https://yahbeaumont.github.io/getnet-multiagent-orchestrator/` and every push to `web/` redeploys it.
