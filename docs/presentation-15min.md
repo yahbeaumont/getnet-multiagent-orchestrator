@@ -486,6 +486,8 @@ Se o modelo estiver lento, não espere: use o modo determinístico na demo ao vi
 
 ## 15. Anexo — comandos completos
 
+Os `...` do bloco do modelo são valores que você substitui; deixe-os como estão se for usar o modo determinístico.
+
 ```bash
 # instalação
 python -m venv .venv && . .venv/bin/activate
@@ -495,7 +497,7 @@ pip install -e ".[dev]"
 ruff check app tests eval
 mypy app
 python -m pytest -q
-pytest --cov=app --cov-report=term-missing
+python -m pytest --cov=app --cov-report=term-missing
 
 # avaliação
 python -m eval.run_eval
