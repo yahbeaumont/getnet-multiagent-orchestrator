@@ -31,9 +31,11 @@ without extra configuration. If the service is unreachable, the panel explains h
 
 ## Regenerating the data
 
+The first command records 12 scenarios with the configured LLM; the second writes `web/data/traces.json`.
+
 ```bash
-python research/run_scenarios.py     # records 12 scenarios with the configured LLM
-python scripts/export_traces.py      # writes web/data/traces.json
+python research/run_scenarios.py
+python scripts/export_traces.py
 ```
 
 Without a gateway, `LLM_PROVIDER=none python research/run_scenarios.py` records the deterministic
@@ -42,8 +44,10 @@ executions instead; the page renders both the same way.
 ## Local preview
 
 ```bash
-cd web && python -m http.server 8765   # http://localhost:8765
+cd web && python -m http.server 8765
 ```
+
+Then open `http://localhost:8765`.
 
 The page is responsive: below 980 px the scenario list stacks above the result panel and selecting a
 scenario scrolls the result into view. Layout was checked at 1440 px, 1024 px, 768 px and 430 px.

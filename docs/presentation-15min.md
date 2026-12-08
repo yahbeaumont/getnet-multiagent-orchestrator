@@ -20,14 +20,22 @@ O tom deve ser de engenheiro explicando decisões, não de vendedor. Você vai r
 
 Faça isto na ordem, com o terminal já aberto na pasta do projeto.
 
+O primeiro comando falha se você já estiver na pasta do projeto: é esperado. O segundo precisa
+responder 3.11 ou superior (3.12 é o recomendado). O penúltimo precisa terminar com 77 testes
+verdes e o último com 16/16 casos aprovados.
+
 ```bash
-cd getnet-multiagent-orchestrator          # se já estiver na pasta, este cd falha: é esperado
-python scripts/check_python.py             # precisa ser 3.11+ (3.12 recomendado)
+cd getnet-multiagent-orchestrator
+python scripts/check_python.py
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-python -m pytest -q            # 77 testes verdes
-python -m eval.run_eval        # 16/16 casos aprovados
+python -m pytest -q
+python -m eval.run_eval
 ```
+
+> Os blocos deste guia não têm comentários: cole a linha como está. O zsh do macOS não trata
+> `#` como comentário por padrão, e o texto depois dele vira argumento do comando
+> (`fatal: couldn't find remote ref #`).
 
 > Se `check_python.py` acusar 3.9 ou 3.10, pare aqui: `brew install python@3.12`, `rm -rf .venv` e
 > recrie o ambiente com `python3.12 -m venv .venv`. No macOS o Python do sistema é antigo, e um
@@ -41,13 +49,13 @@ python -m eval.run_eval        # 16/16 casos aprovados
 Depois, com o modo determinístico (sem chave de LLM):
 
 ```bash
-LLM_PROVIDER=none uvicorn app.main:create_app --factory --port 8000
+LLM_PROVIDER=none python -m uvicorn app.main:create_app --factory --port 8000
 ```
 
 Abas abertas, nesta ordem da esquerda para a direita, para você nunca procurar nada ao vivo:
 
 1. Terminal 1 — rodando a API (`uvicorn`).
-2. Terminal 2 — livre, para `curl`, `pytest` e `docker compose`.
+2. Terminal 2 — livre, para `curl`, `python -m pytest` e `docker compose`.
 3. Navegador, aba A — o protótipo no GitHub Pages.
 4. Navegador, aba B — o repositório no GitHub, já na pasta `specs/`.
 5. Editor — o repositório aberto na raiz.
@@ -494,11 +502,11 @@ python -m eval.run_eval
 python -m eval.run_eval --threshold 0.8
 
 # serviço (determinístico)
-LLM_PROVIDER=none uvicorn app.main:create_app --factory --port 8000
+LLM_PROVIDER=none python -m uvicorn app.main:create_app --factory --port 8000
 
 # serviço (com modelo)
 export LLM_PROVIDER=openai LLM_API_KEY=... LLM_BASE_URL=... LLM_MODEL=gpt-5-mini
-uvicorn app.main:create_app --factory --port 8000
+python -m uvicorn app.main:create_app --factory --port 8000
 
 # docker
 docker compose up --build

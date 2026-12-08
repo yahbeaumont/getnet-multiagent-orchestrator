@@ -37,9 +37,11 @@ python scripts/check_python.py
 ```bash
 git clone https://github.com/yahbeaumont/getnet-multiagent-orchestrator.git
 cd getnet-multiagent-orchestrator
-cp .env.example .env          # optional: add LLM_API_KEY to enable the model
+cp .env.example .env
 docker compose up --build
 ```
+
+`.env.example` ships without a key (deterministic mode). Fill `LLM_API_KEY` to enable the model.
 
 The API is available at `http://localhost:8000` (`/docs` for Swagger UI). The container ships with
 the prebuilt RAG index, so it starts without network access and without any API key.
@@ -53,7 +55,7 @@ curl -s -X POST http://localhost:8000/v1/chat \
 ### Local development
 
 ```bash
-python3.12 -m venv .venv && source .venv/bin/activate   # 3.11+ works; 3.12 is the tested floor
+python3.12 -m venv .venv && source .venv/bin/activate
 python scripts/check_python.py
 pip install -e ".[dev]"
 cp .env.example .env
@@ -383,11 +385,14 @@ HTTP and a fixed "today". `ScriptedLLM` covers the LLM paths (valid plans, inval
 timeouts). CI runs lint, mypy, the suite with coverage, a deterministic evaluation and a Docker build
 with a live smoke test.
 
+`make test` runs the full suite, `make test-fast` skips the slow end-to-end tests, `make cov`
+prints a coverage report and `make eval` runs the evaluation dataset.
+
 ```bash
-make test            # full suite
-make test-fast       # without slow end-to-end tests
-make cov             # coverage report
-make eval            # evaluation dataset
+make test
+make test-fast
+make cov
+make eval
 ```
 
 ---
@@ -423,9 +428,12 @@ executions — answer, route, agent path, confidence, tool calls, citations, gua
 per-step trace timeline — and can also query a running instance through its *Live API* tab.
 Details and screenshots: [`docs/prototype.md`](docs/prototype.md).
 
+`research/run_scenarios.py` records the scenarios against the configured LLM, `scripts/export_traces.py`
+refreshes `web/data/traces.json` from those runs, and the last line serves the prototype locally.
+
 ```bash
-python research/run_scenarios.py    # record scenarios with the configured LLM
-python scripts/export_traces.py     # refresh web/data/traces.json
+python research/run_scenarios.py
+python scripts/export_traces.py
 cd web && python -m http.server 8765
 ```
 
