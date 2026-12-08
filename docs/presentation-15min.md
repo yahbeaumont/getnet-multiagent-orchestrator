@@ -21,12 +21,18 @@ O tom deve ser de engenheiro explicando decisões, não de vendedor. Você vai r
 Faça isto na ordem, com o terminal já aberto na pasta do projeto.
 
 ```bash
-cd getnet-multiagent-orchestrator
-python -m venv .venv && . .venv/bin/activate
+cd getnet-multiagent-orchestrator          # se já estiver na pasta, este cd falha: é esperado
+python scripts/check_python.py             # precisa ser 3.11+ (3.12 recomendado)
+python3.12 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 pytest -q                      # 74 testes verdes
 python -m eval.run_eval        # 16/16 casos aprovados
 ```
+
+> Se `check_python.py` acusar 3.9 ou 3.10, pare aqui: `brew install python@3.12`, `rm -rf .venv` e
+> recrie o ambiente com `python3.12 -m venv .venv`. No macOS o Python do sistema é antigo, e um
+> venv ativado continua preso à versão com que foi criado — por isso o pip ficaria minutos
+> "travado" resolvendo dependências. Alternativa sem Python local: `docker compose up --build`.
 
 Depois, com o modo determinístico (sem chave de LLM):
 

@@ -2,12 +2,15 @@
 PY ?= python
 VENV ?= .venv
 
-.PHONY: help install run test test-fast cov lint typecheck check ingest eval docker-build docker-up docker-down demo clean
+.PHONY: help check-python install run test test-fast cov lint typecheck check ingest eval docker-build docker-up docker-down demo clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
 
-install: ## Create the virtualenv and install runtime + dev dependencies
+check-python: ## Fail fast when the interpreter is older than 3.11
+	@$(PY) scripts/check_python.py
+
+install: check-python ## Create the virtualenv and install runtime + dev dependencies
 	$(PY) -m venv $(VENV)
 	$(VENV)/bin/pip install --upgrade pip
 	$(VENV)/bin/pip install -e ".[dev]"

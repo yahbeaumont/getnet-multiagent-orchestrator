@@ -24,6 +24,14 @@ ticket, a queue and an SLA. Everything runs behind one FastAPI endpoint and one 
 
 ## 1. Quick start
 
+**Requirements:** Python **3.11+** (3.12 recommended and used by CI and the container image) or
+Docker. Check yours before installing — on an older interpreter `pip` can spend minutes
+backtracking through dependency versions instead of failing:
+
+```bash
+python scripts/check_python.py
+```
+
 ### Docker (recommended)
 
 ```bash
@@ -45,13 +53,18 @@ curl -s -X POST http://localhost:8000/v1/chat \
 ### Local development
 
 ```bash
-python3.12 -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate   # 3.11+ works; 3.12 is the tested floor
+python scripts/check_python.py
 pip install -e ".[dev]"
 cp .env.example .env
 uvicorn app.main:create_app --factory --reload --port 8000
 ```
 
 Or use the Makefile: `make install`, `make run`, `make test`, `make check`, `make eval`.
+
+On macOS, if `python3.12` is missing: `brew install python@3.12` (or `uv venv --python 3.12 .venv`),
+then delete the old environment with `rm -rf .venv` before recreating it. A virtualenv keeps the
+interpreter it was created with, so activating it again does not upgrade Python.
 
 ### Enable the LLM
 
