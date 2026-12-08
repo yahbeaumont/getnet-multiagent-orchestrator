@@ -13,7 +13,7 @@ agent behaviour reproducible enough to catch regressions.
 | End-to-end | 7 | ~1 s each | The brief's scenarios through `TestClient` |
 | Evaluation | 16 cases | ~2 min with LLM | Answer quality, routing and handoff accuracy |
 
-Total: 74 tests, 80% line coverage, no network, no API key.
+Total: 77 tests, 80% line coverage, no network, no API key.
 
 ## 2. Determinism by design
 

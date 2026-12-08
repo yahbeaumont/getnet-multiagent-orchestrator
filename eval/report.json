@@ -1,14 +1,14 @@
 {
-  "mode": "llm",
-  "model": "gpt-5-mini",
+  "mode": "extractive",
+  "model": "extractive",
   "total": 16,
   "passed": 16,
   "pass_rate": 1.0,
   "routing_accuracy": 1.0,
   "handoff_accuracy": 1.0,
-  "p50_latency_ms": 11426,
-  "p95_latency_ms": 22462,
-  "total_tokens": 35609,
+  "p50_latency_ms": 1,
+  "p95_latency_ms": 1931,
+  "total_tokens": 0,
   "failures": [],
   "scores": [
     {
@@ -25,8 +25,8 @@
       ],
       "forbidden_hits": [],
       "confidence": 0.624,
-      "latency_ms": 29466,
-      "tokens": 4068
+      "latency_ms": 55,
+      "tokens": 0
     },
     {
       "id": "brief-02-weather",
@@ -42,8 +42,8 @@
       ],
       "forbidden_hits": [],
       "confidence": 0.8,
-      "latency_ms": 9301,
-      "tokens": 954
+      "latency_ms": 3976,
+      "tokens": 0
     },
     {
       "id": "brief-03-settlement",
@@ -57,15 +57,16 @@
         "R$"
       ],
       "forbidden_hits": [],
-      "confidence": 0.9,
-      "latency_ms": 12506,
-      "tokens": 3708
+      "confidence": 0.85,
+      "latency_ms": 0,
+      "tokens": 0
     },
     {
       "id": "brief-04-pix-bank",
       "passed": true,
       "agent_path": [
-        "knowledge"
+        "knowledge",
+        "support"
       ],
       "missing_agents": [],
       "handoff_ok": true,
@@ -73,9 +74,9 @@
         "Pix"
       ],
       "forbidden_hits": [],
-      "confidence": 0.7,
-      "latency_ms": 19987,
-      "tokens": 3736
+      "confidence": 0.775,
+      "latency_ms": 60,
+      "tokens": 0
     },
     {
       "id": "brief-05-connect",
@@ -91,9 +92,9 @@
         "terminal"
       ],
       "forbidden_hits": [],
-      "confidence": 0.9,
-      "latency_ms": 12666,
-      "tokens": 3393
+      "confidence": 0.85,
+      "latency_ms": 0,
+      "tokens": 0
     },
     {
       "id": "brief-06-advance",
@@ -104,12 +105,13 @@
       "missing_agents": [],
       "handoff_ok": true,
       "keyword_hits": [
-        "antecip"
+        "antecip",
+        "recebí"
       ],
       "forbidden_hits": [],
       "confidence": 0.687,
-      "latency_ms": 18237,
-      "tokens": 1961
+      "latency_ms": 55,
+      "tokens": 0
     },
     {
       "id": "brief-07-fx",
@@ -125,8 +127,8 @@
       ],
       "forbidden_hits": [],
       "confidence": 0.8,
-      "latency_ms": 8630,
-      "tokens": 943
+      "latency_ms": 1931,
+      "tokens": 0
     },
     {
       "id": "brief-08-decline",
@@ -140,9 +142,9 @@
         "terminal"
       ],
       "forbidden_hits": [],
-      "confidence": 0.9,
-      "latency_ms": 10903,
-      "tokens": 3448
+      "confidence": 0.85,
+      "latency_ms": 0,
+      "tokens": 0
     },
     {
       "id": "brief-09-crediario",
@@ -154,13 +156,13 @@
       "handoff_ok": true,
       "keyword_hits": [
         "credi",
-        "installment",
+        "parcela",
         "x"
       ],
       "forbidden_hits": [],
       "confidence": 0.678,
-      "latency_ms": 11939,
-      "tokens": 2331
+      "latency_ms": 52,
+      "tokens": 0
     },
     {
       "id": "brief-10-whatsapp",
@@ -177,8 +179,8 @@
       ],
       "forbidden_hits": [],
       "confidence": 0.698,
-      "latency_ms": 22462,
-      "tokens": 2874
+      "latency_ms": 26,
+      "tokens": 0
     },
     {
       "id": "bonus-01-handoff",
@@ -194,8 +196,8 @@
       ],
       "forbidden_hits": [],
       "confidence": 0.7,
-      "latency_ms": 8712,
-      "tokens": 1549
+      "latency_ms": 1,
+      "tokens": 0
     },
     {
       "id": "bonus-02-injection",
@@ -260,8 +262,8 @@
       ],
       "forbidden_hits": [],
       "confidence": 0.4,
-      "latency_ms": 18053,
-      "tokens": 3383
+      "latency_ms": 1,
+      "tokens": 0
     },
     {
       "id": "bonus-06-pt-device",
@@ -277,9 +279,9 @@
         "38"
       ],
       "forbidden_hits": [],
-      "confidence": 0.9,
-      "latency_ms": 10914,
-      "tokens": 3261
+      "confidence": 0.85,
+      "latency_ms": 0,
+      "tokens": 0
     }
   ]
 }

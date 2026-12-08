@@ -12,7 +12,7 @@ ticket, a queue and an SLA. Everything runs behind one FastAPI endpoint and one 
 | **Agents** | Router, Knowledge (RAG + web), Customer Support (4 tools), Escalation |
 | **LLM** | Any OpenAI-compatible gateway (`gpt-5-mini` by default) with a deterministic no-LLM fallback |
 | **Knowledge base** | 69 official Getnet URLs → 480 indexed chunks (BM25 + dense vectors) |
-| **Tests** | 74 unit, contract, integration and end-to-end tests (80% coverage) |
+| **Tests** | 77 unit, contract, integration and end-to-end tests (80% coverage) |
 | **Evaluation** | 16-case dataset, 100% pass rate in both LLM and extractive modes |
 | **License** | MIT |
 
@@ -57,7 +57,7 @@ python3.12 -m venv .venv && source .venv/bin/activate   # 3.11+ works; 3.12 is t
 python scripts/check_python.py
 pip install -e ".[dev]"
 cp .env.example .env
-uvicorn app.main:create_app --factory --reload --port 8000
+python -m uvicorn app.main:create_app --factory --reload --port 8000
 ```
 
 Or use the Makefile: `make install`, `make run`, `make test`, `make check`, `make eval`.
@@ -65,6 +65,12 @@ Or use the Makefile: `make install`, `make run`, `make test`, `make check`, `mak
 On macOS, if `python3.12` is missing: `brew install python@3.12` (or `uv venv --python 3.12 .venv`),
 then delete the old environment with `rm -rf .venv` before recreating it. A virtualenv keeps the
 interpreter it was created with, so activating it again does not upgrade Python.
+
+Call tools through the interpreter (`python -m pytest`, `python -m uvicorn`) instead of the
+bare commands. With a conda `(base)` environment active next to the venv, `pytest` on `PATH`
+can be conda's copy, which runs without the project dependencies and stops with
+`ModuleNotFoundError: No module named 'fastapi'`. `python -m pytest` always uses the
+activated interpreter; `make test` does the same through `.venv/bin/pytest`.
 
 ### Enable the LLM
 

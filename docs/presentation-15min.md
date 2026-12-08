@@ -25,7 +25,7 @@ cd getnet-multiagent-orchestrator          # se já estiver na pasta, este cd fa
 python scripts/check_python.py             # precisa ser 3.11+ (3.12 recomendado)
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q                      # 74 testes verdes
+python -m pytest -q            # 77 testes verdes
 python -m eval.run_eval        # 16/16 casos aprovados
 ```
 
@@ -33,6 +33,10 @@ python -m eval.run_eval        # 16/16 casos aprovados
 > recrie o ambiente com `python3.12 -m venv .venv`. No macOS o Python do sistema é antigo, e um
 > venv ativado continua preso à versão com que foi criado — por isso o pip ficaria minutos
 > "travado" resolvendo dependências. Alternativa sem Python local: `docker compose up --build`.
+>
+> Chame as ferramentas pelo interpretador (`python -m pytest`, `python -m uvicorn`). Se o conda
+> `(base)` estiver ativo junto com o venv, um `pytest` solto pode ser o do conda, sem as
+> dependências do projeto, e falhar com `ModuleNotFoundError: No module named 'fastapi'`.
 
 Depois, com o modo determinístico (sem chave de LLM):
 
@@ -352,11 +356,11 @@ curl -s -X POST http://localhost:8000/v1/chat \
 
 ## 10. Bloco 8 — Testes e avaliação (10:30–12:30)
 
-> Tela: terminal. Rode `pytest -q`.
+> Tela: terminal. Rode `python -m pytest -q`.
 
 **Fala:**
 
-"São 74 testes, em quatro níveis. Unitários para o RAG, o router e os guardrails. De contrato, que comparam o código com o OpenAPI. De integração, que exercitam a API com `respx` simulando o provedor. E dois de ponta a ponta, que sobem a aplicação com banco temporário e rodam os cenários do edital."
+"São 77 testes, em quatro níveis. Unitários para o RAG, o router e os guardrails. De contrato, que comparam o código com o OpenAPI. De integração, que exercitam a API com `respx` simulando o provedor. E dois de ponta a ponta, que sobem a aplicação com banco temporário e rodam os cenários do edital."
 
 > Tela: abra `tests/test_e2e.py` e depois `tests/test_contract.py`.
 
@@ -436,7 +440,7 @@ curl -s -X POST http://localhost:8000/v1/chat \
 
 "Para fechar, três pontos.
 
-O primeiro é o que está pronto: quatro agentes, um endpoint, RAG em 69 páginas oficiais, quatro ferramentas, guardrails, escalonamento com chamado, Docker, CI, 74 testes e uma avaliação de 16 casos com 100% de aprovação.
+O primeiro é o que está pronto: quatro agentes, um endpoint, RAG em 69 páginas oficiais, quatro ferramentas, guardrails, escalonamento com chamado, Docker, CI, 77 testes e uma avaliação de 16 casos com 100% de aprovação.
 
 O segundo é o que eu faria a seguir, em ordem de impacto. Memória de conversa persistida, para o cliente não repetir o contexto. Busca vetorial de verdade, com embeddings de modelo, em vez do hashing atual — que é rápido e determinístico, mas é a maior limitação de qualidade do RAG. E um painel operacional consumindo as traces, para o time de suporte ver os handoffs em tempo real.
 
@@ -482,7 +486,7 @@ pip install -e ".[dev]"
 # qualidade
 ruff check app tests eval
 mypy app
-pytest -q
+python -m pytest -q
 pytest --cov=app --cov-report=term-missing
 
 # avaliação

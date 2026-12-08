@@ -4,6 +4,11 @@ This is a demo dataset, not production data: names, documents and transactions a
 synthetic and seeded relative to "today" so the settlement scenario always has a
 yesterday with sales. The schema is intentionally small and the tools only expose
 parameterised queries scoped by `user_id`.
+
+Because the fixture is date-relative, a database created yesterday would answer
+"no sales yesterday" today. `init_db` stores the seed date in the `meta` table and
+re-seeds the synthetic transactions when the calendar day changes; tickets (the
+operational records) are preserved across re-seeds.
 """
 
 from __future__ import annotations
@@ -67,6 +72,11 @@ CREATE TABLE IF NOT EXISTS tickets (
 
 CREATE INDEX IF NOT EXISTS idx_tx_user_date ON transactions(user_id, occurred_at);
 CREATE INDEX IF NOT EXISTS idx_tickets_user ON tickets(user_id, created_at);
+
+CREATE TABLE IF NOT EXISTS meta (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
 """
 
 
@@ -213,6 +223,9 @@ def seed(conn: sqlite3.Connection, today: date | None = None) -> None:
     ]
 
     with conn:
+        # Transactions are synthetic and date-relative: drop the previous seed so a
+        # day rollover does not duplicate rows.
+        conn.execute("DELETE FROM transactions")
         conn.executemany("INSERT OR REPLACE INTO customers VALUES (?,?,?,?,?,?,?,?,?,?,?)", customers)
         conn.executemany("INSERT OR REPLACE INTO terminals VALUES (?,?,?,?,?,?,?)", terminals)
         conn.executemany(
@@ -221,6 +234,11 @@ def seed(conn: sqlite3.Connection, today: date | None = None) -> None:
                 settlement_date, settlement_status, reason, nsu)
                VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
             transactions,
+        )
+        conn.execute(
+            "INSERT INTO meta (key, value) VALUES ('seed_date', ?) "
+            "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+            (today.isoformat(),),
         )
 
 
@@ -231,8 +249,10 @@ def init_db(path: Path, today: date | None = None, *, reset: bool = False) -> sq
     conn = sqlite3.connect(path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    current_day = (today or date.today()).isoformat()
     count = conn.execute("SELECT COUNT(*) FROM customers").fetchone()[0]
-    if count == 0:
+    seeded_on = conn.execute("SELECT value FROM meta WHERE key = 'seed_date'").fetchone()
+    if count == 0 or seeded_on is None or seeded_on[0] != current_day:
         seed(conn, today)
     return conn
 
